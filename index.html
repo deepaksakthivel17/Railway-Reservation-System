@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Railway Reservation System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Railway Reservation System</h1>
+    <div class="subtitle">Book your journey today</div>
+  </header>
+  
+  <main>
+    <section class="left">
+      <div class="card">
+        <h2>Available Trains</h2>
+        <form id="search-form" class="search-box">
+          <div class="form-grid">
+            <label>
+              <span>Source</span>
+              <input id="search-source" placeholder="e.g. Chennai" required />
+            </label>
+            <label>
+              <span>Destination</span>
+              <input id="search-destination" placeholder="e.g. Madurai" required />
+            </label>
+            <label>
+              <span>Date</span>
+              <input id="search-date" type="date" />
+            </label>
+          </div>
+          <div style="margin-top:8px;display:flex;gap:8px;">
+            <button type="submit" class="primary">Search Trains</button>
+            <button type="button" id="clearSearch" class="danger">Clear</button>
+          </div>
+        </form>
+        <div id="trainList" class="train-list"></div>
+      </div>
+      <div style="margin-top:12px;">
+        <label style="display:block;margin-bottom:6px;"><strong>Quick search by Train name or ID</strong></label>
+        <input id="trainNameSearch" placeholder="Enter train name or ID" style="width:100%;padding:8px;border:1px solid #ddd;border-radius:6px;" />
+      </div>
+
+      <div class="card booking-form">
+        <h3>Book a Ticket</h3>
+        <form id="bookForm">
+          <div class="form-grid">
+            <label>
+              <span>Train Number</span>
+              <select id="bookTrain" required></select>
+            </label>
+            <label>
+              <span>Journey Date</span>
+              <input type="date" id="journeyDate" required />
+            </label>
+            <label>
+              <span>Passenger Name</span>
+              <input id="passName" required placeholder="Full name" />
+            </label>
+              <label>
+                <span>Age</span>
+                <input id="passAge" type="number" min="0" max="120" required placeholder="Age" />
+              </label>
+              <label>
+                <span>Gender</span>
+                <select id="passGender">
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </label>
+            <label>
+              <span>Contact</span>
+              <input id="passContact" required placeholder="Email or phone" />
+            </label>
+              <label>
+                <span>Seat Class</span>
+                <select id="seatClass">
+                  <option value="Sleeper">Sleeper</option>
+                  <option value="AC">AC</option>
+                  <option value="First">First Class</option>
+                </select>
+              </label>
+              <label>
+                <span>Quantity</span>
+                <input id="ticketQty" type="number" min="1" max="10" value="1" />
+              </label>
+              <label>
+                <span>Student?</span>
+                <input id="isStudent" type="checkbox" />
+              </label>
+            <div class="journey-details" id="selectedTrainDetails">
+              Select a train to see details
+            </div>
+          </div>
+          <button type="submit" class="primary">Book Ticket</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="right">
+      <div class="card" id="loginCard">
+        <h3>User Login</h3>
+        <div id="currentUserDisplay" style="margin-bottom:8px">Not signed in</div>
+        <form id="loginForm">
+          <div class="form-grid">
+            <label>
+              <span>Phone (User ID)</span>
+              <input id="loginPhone" placeholder="e.g. 9876500001" />
+            </label>
+            <label>
+              <span>OTP (password)</span>
+              <input id="loginOtp" placeholder="Enter OTP" />
+            </label>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:8px;">
+            <button type="button" id="sendOtpBtn" class="primary">Send OTP</button>
+            <button type="button" id="loginBtn" class="primary">Login</button>
+            <button type="button" id="logoutBtn" class="danger" style="display:none">Logout</button>
+          </div>
+          <div id="otpHint" class="message" style="display:none;margin-top:8px"></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Your Bookings</h2>
+        <div class="tabs">
+          <button class="tab active" data-train="all">All Trains</button>
+          <button class="tab" data-train="100A">Express A</button>
+          <button class="tab" data-train="200B">Express B</button>
+        </div>
+        <div id="bookingsPane" class="bookings-list">
+          Select a train to see bookings
+        </div>
+        <div style="margin-top:8px;display:flex;gap:8px;">
+          <button id="showAllBookingsBtn" class="primary">Show All Bookings</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Cancel Ticket</h3>
+        <form id="cancelForm" class="cancel-form">
+          <div class="form-grid">
+            <label>
+              <span>PNR or Booking Reference</span>
+              <input id="cancelPnr" placeholder="Enter PNR number" />
+            </label>
+            <label>
+              <span>Train Number</span>
+              <select id="cancelTrain"></select>
+            </label>
+            <label>
+              <span>Seat Number</span>
+              <input id="cancelSeat" type="number" min="1" required />
+            </label>
+          </div>
+          <button type="submit" class="danger">Cancel This Ticket</button>
+        </form>
+      </div>
+
+      <div class="card" id="userDashboard">
+        <h3>My Bookings</h3>
+        <div id="userBookingsPane">Sign in to see your bookings</div>
+      </div>
+
+      <div class="card" id="simulateCard">
+        <h3>Simulate Time</h3>
+        <label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" id="simulateToggle"> Use simulated time</label>
+        <div style="margin-top:8px;">
+          <label style="display:block;margin-bottom:6px;"><span>Simulated Date & Time</span></label>
+          <input id="simulateDatetime" type="datetime-local" style="width:100%;padding:8px;border:1px solid #ddd;border-radius:6px;" />
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <button id="applySimBtn" class="primary">Apply</button>
+          <button id="resetSimBtn" class="danger">Reset</button>
+        </div>
+        <div id="simulateInfo" class="message" style="display:none;margin-top:8px"></div>
+      </div>
+
+      <div id="message" class="message"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="contact">
+        Need help? Contact us: support@railway.example.com
+      </div>
+      <div class="system-info">
+        System refreshes automatically. All times are local.
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
